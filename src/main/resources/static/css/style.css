@@ -639,12 +639,22 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 /* 企業のイベント管理・予約者一覧：画面を広く使い、表の日付などが縦に折り返さないようにする */
 .container-admin { max-width: 100rem; }
 @media (min-width: 641px) {
-  .table td[data-label="日時"], .table td[data-label="予約期限"], .table td[data-label="予約"],
-  .table td[data-label="キャンセル待ち"], .table td[data-label="申込日時"], .table td[data-label="電話番号"],
+  /* 人数や電話番号など短いものは1行のまま */
+  .table td[data-label="予約"], .table td[data-label="キャンセル待ち"], .table td[data-label="電話番号"],
   .table td[data-label="No."], .table td[data-label="順番"], .table td[data-label="出欠"] { white-space: nowrap; }
+  /* 表の中は1文字ずつ縦に折れないようにする（日付は「2026年12月12日」と「10:26」の間でだけ改行） */
+  .table td { overflow-wrap: normal; }
+  .table td[data-label="日時"], .table td[data-label="予約期限"], .table td[data-label="申込日時"] { min-width: 7.5rem; }
   .table td.cell-title { min-width: 8rem; }
   .table td[data-label="会場"] { min-width: 7rem; }
 }
 @media (min-width: 900px) {
   .container-admin .admin-grid { grid-template-columns: 22rem minmax(0, 1fr); }
+}
+
+/* この中では改行しない（日付と時刻を分けて折り返すときに使う） */
+.nobr { white-space: nowrap; }
+/* 画面が狭くて表が入りきらないときは、カードの中で横にスクロールできるようにする */
+@media (min-width: 641px) {
+  .admin-lists .card { overflow-x: auto; }
 }

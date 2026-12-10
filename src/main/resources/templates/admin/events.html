@@ -38,8 +38,8 @@
                            th:text="${v.event.title}">会社説明会</a>
                     </td>
                     <td data-label="会場" th:text="${v.event.placeLabel}">301 実習室</td>
-                    <td data-label="日時" th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日 HH:mm')}">12/10 13:00</td>
-                    <td data-label="予約期限" th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日 HH:mm')}">12/9 18:00</td>
+                    <td data-label="日時"><span class="nobr" th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(v.event.startAt, 'HH:mm')}">10:26</span></td>
+                    <td data-label="予約期限"><span class="nobr" th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(v.event.deadline, 'HH:mm')}">10:26</span></td>
                     <td data-label="予約" th:text="${v.reservedCount} + ' / ' + ${v.event.capacity} + '人'">3 / 30</td>
                     <td data-label="キャンセル待ち" th:text="${v.waitingCount} + '人'">0人</td>
                     <td class="cell-actions">
@@ -71,8 +71,8 @@
                            th:text="${v.event.title}">会社説明会</a>
                     </td>
                     <td data-label="会場" th:text="${v.event.placeLabel}">301 実習室</td>
-                    <td data-label="日時" th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日 HH:mm')}">12/10 13:00</td>
-                    <td data-label="予約期限" th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日 HH:mm')}">12/9 18:00</td>
+                    <td data-label="日時"><span class="nobr" th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(v.event.startAt, 'HH:mm')}">10:26</span></td>
+                    <td data-label="予約期限"><span class="nobr" th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(v.event.deadline, 'HH:mm')}">10:26</span></td>
                     <td data-label="予約" th:text="${v.reservedCount} + ' / ' + ${v.event.capacity} + '人'">3 / 30</td>
                     <td data-label="キャンセル待ち" th:text="${v.waitingCount} + '人'">0人</td>
                     <td class="cell-actions">

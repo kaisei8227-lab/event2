@@ -69,7 +69,7 @@
                 <td data-label="電話番号" th:text="${r.phone}">090-1234-5678</td>
                 <td data-label="学校名" th:text="${r.school}">-</td>
                 <td data-label="備考" th:text="${r.note}">-</td>
-                <td data-label="申込日時" th:text="${#temporals.format(r.createdAt, 'yyyy年M月d日 HH:mm')}">11/19 10:00</td>
+                <td data-label="申込日時"><span class="nobr" th:text="${#temporals.format(r.createdAt, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(r.createdAt, 'HH:mm')}">10:26</span></td>
             </tr>
             </tbody>
         </table>
@@ -91,7 +91,7 @@
                     <td data-label="メール" th:text="${r.member.email}">b@example.com</td>
                     <td data-label="電話番号" th:text="${r.phone}">080-0000-0000</td>
                     <td data-label="学校名" th:text="${r.school}">-</td>
-                    <td data-label="申込日時" th:text="${#temporals.format(r.createdAt, 'yyyy年M月d日 HH:mm')}">11/19 11:00</td>
+                    <td data-label="申込日時"><span class="nobr" th:text="${#temporals.format(r.createdAt, 'yyyy年M月d日')}">2026年12月12日</span> <span class="nobr" th:text="${#temporals.format(r.createdAt, 'HH:mm')}">10:26</span></td>
                 </tr>
                 </tbody>
             </table>

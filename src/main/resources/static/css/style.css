@@ -13,8 +13,8 @@
   --line: #dcdcd6;
   --text: #1d2433;
   --muted: #6b7280;
-  --radius: 10px;
-  --tap: 44px; /* 指で押しやすい最小の高さ */
+  --radius: .625rem;
+  --tap: 2.75rem; /* 指で押しやすい最小の高さ（スマホでは44px） */
 }
 
 * { box-sizing: border-box; }
@@ -36,11 +36,11 @@ h1 { font-size: 1.3rem; margin: 0 0 1rem; line-height: 1.4; }
 h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
 
 .container {
-  max-width: 960px;
+  max-width: 60rem;
   margin: 0 auto;
   padding: 1.25rem 1rem 3rem;
 }
-.container.narrow { max-width: 640px; }
+.container.narrow { max-width: 40rem; }
 
 .card {
   background: #fff;
@@ -61,9 +61,9 @@ h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
+  min-height: 3.25rem;
   padding: 0 1rem;
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin: 0 auto;
 }
 .app-title { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.05rem; }
@@ -136,7 +136,7 @@ h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
 .btn:disabled { background: #a9b8d6; cursor: not-allowed; }
 .btn-block { display: flex; width: 100%; margin-top: .5rem; }
 .btn-outline { background: transparent; color: var(--text); border-color: var(--line); }
-.btn-danger { background: #fff; color: var(--red); border-color: var(--red); min-height: 36px; padding: .25rem .8rem; }
+.btn-danger { background: #fff; color: var(--red); border-color: var(--red); min-height: 2.25rem; padding: .25rem .8rem; }
 .btn-done { background: #e6f4ec; color: var(--green); cursor: default; }
 .btn-disabled { background: #eee; color: var(--muted); cursor: default; }
 .btn-link { font-weight: 700; display: inline-block; padding: .5rem 0; }
@@ -151,7 +151,7 @@ form.inline { display: inline; margin: 0; }
   padding: .6rem .75rem;
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 16px; /* 16px未満だとiPhoneで入力時に拡大されてしまう */
+  font-size: 1rem; /* 16px未満だとiPhoneで入力時に拡大されてしまう（スマホでは1rem=16px） */
   font-family: inherit;
   background: #fff;
   color: var(--text);
@@ -194,7 +194,7 @@ form.inline { display: inline; margin: 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 2.5rem;
   text-align: center;
   padding: .3rem .4rem;
   border-radius: 7px;
@@ -214,7 +214,7 @@ form.inline { display: inline; margin: 0; }
 
 /* ===== ログイン・登録 ===== */
 .center-page { min-height: 100vh; min-height: 100dvh; padding: 1.5rem 1rem; display: flex; justify-content: center; align-items: flex-start; }
-.auth-card { width: 100%; max-width: 420px; margin-top: 4vh; }
+.auth-card { width: 100%; max-width: 26.25rem; margin-top: 4vh; }
 .auth-card h1 { text-align: center; }
 .auth-switch { text-align: center; font-size: .9rem; margin: 1.25rem 0 0; }
 
@@ -249,7 +249,7 @@ form.inline { display: inline; margin: 0; }
   padding-top: .85rem;
   border-top: 1px solid #eee;
 }
-.board-side .btn, .board-side .btn-done, .board-side .btn-disabled { flex: 1; max-width: 220px; }
+.board-side .btn, .board-side .btn-done, .board-side .btn-disabled { flex: 1; max-width: 13.75rem; }
 .seat { font-size: .9rem; font-weight: 700; white-space: nowrap; }
 .seat-full { color: var(--red); }
 .seat-closed { color: var(--muted); }
@@ -260,7 +260,7 @@ form.inline { display: inline; margin: 0; }
 /* ===== 完了ページ ===== */
 .complete { text-align: center; }
 .complete-mark {
-  width: 56px; height: 56px; line-height: 56px; margin: 0 auto 1rem;
+  width: 3.5rem; height: 3.5rem; line-height: 3.5rem; margin: 0 auto 1rem;
   border-radius: 50%; background: var(--green); color: #fff; font-size: 1.6rem;
 }
 .detail {
@@ -332,7 +332,7 @@ form.inline { display: inline; margin: 0; }
 }
 
 @media (min-width: 900px) {
-  .admin-grid { grid-template-columns: 360px 1fr; }
+  .admin-grid { grid-template-columns: 22.5rem 1fr; }
 
   /* ヘッダーのメニューを横並びに戻す */
   .menu-toggle { display: none; }
@@ -368,14 +368,14 @@ form.inline { display: inline; margin: 0; }
   border-radius: 8px; padding: .5rem 1.1rem; font-size: .95rem; font-weight: 600; text-decoration: none;
   background: #fff7ed; color: #b45309; white-space: nowrap;
 }
-.board-side .btn-wait, .board-side .btn-waiting { flex: 1; max-width: 220px; }
+.board-side .btn-wait, .board-side .btn-waiting { flex: 1; max-width: 13.75rem; }
 a.btn-done { text-decoration: none; }
 .seat small { font-weight: 600; font-size: .8rem; }
 .flash-wait { background: #fff7ed; color: #92400e; }
 
 /* 小さいボタン（表の中の編集） */
 .btn-small {
-  display: inline-flex; align-items: center; min-height: 36px; padding: .25rem .8rem;
+  display: inline-flex; align-items: center; min-height: 2.25rem; padding: .25rem .8rem;
   border: 1px solid var(--line); border-radius: 8px; font-size: .85rem; font-weight: 600;
   color: var(--text); text-decoration: none; background: #fff; margin-right: .4rem;
 }
@@ -386,18 +386,18 @@ a.btn-done { text-decoration: none; }
 .search-keyword { display: flex; gap: .5rem; }
 .search-keyword input {
   flex: 1; min-width: 0; min-height: var(--tap); padding: .5rem .75rem;
-  border: 1px solid var(--line); border-radius: 8px; font-size: 16px; font-family: inherit;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; font-family: inherit;
 }
 .search-options { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: .75rem; font-size: .85rem; }
 /* スマホ：「開催日」を上に置き、日付2つを横に並べる */
 .search-date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .3rem .4rem; width: 100%; }
 .search-date-label { grid-column: 1 / -1; font-weight: 600; }
 .search-date input {
-  width: 100%; min-width: 0; min-height: 40px; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 8px;
-  font-size: 16px; font-family: inherit; background: #fff;
+  width: 100%; min-width: 0; min-height: 2.5rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 1rem; font-family: inherit; background: #fff;
 }
-.search-check { display: flex; align-items: center; gap: .4rem; min-height: 40px; cursor: pointer; }
-.search-check input { width: 20px; height: 20px; }
+.search-check { display: flex; align-items: center; gap: .4rem; min-height: 2.5rem; cursor: pointer; }
+.search-check input { width: 1.25rem; height: 1.25rem; }
 .result-count { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
 .clear-link { font-size: .85rem; }
 
@@ -447,14 +447,14 @@ a.btn-done { text-decoration: none; }
 
 /* お気に入りの星 */
 .fav-star {
-  width: 40px; height: 40px; margin: -6px -8px 0 0; flex-shrink: 0;
+  width: 2.5rem; height: 2.5rem; margin: -.375rem -.5rem 0 0; flex-shrink: 0;
   background: none; border: 0; cursor: pointer; font-size: 1.4rem; line-height: 1; color: #b8b8b0;
   border-radius: 50%;
 }
 .fav-star:hover { background: #f5f5f0; }
 .fav-star.is-on { color: #e8a317; }
 .fav-btn {
-  display: inline-flex; align-items: center; gap: .3rem; min-height: 36px; padding: .25rem .8rem;
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 2.25rem; padding: .25rem .8rem;
   border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer;
   font-family: inherit; font-size: .85rem; font-weight: 600; color: var(--muted);
 }
@@ -485,7 +485,7 @@ a.btn-done { text-decoration: none; }
 }
 .attendance { display: flex; gap: .4rem; }
 .att-btn {
-  min-height: 36px; min-width: 3.5rem; padding: .2rem .7rem; border-radius: 8px; cursor: pointer;
+  min-height: 2.25rem; min-width: 3.5rem; padding: .2rem .7rem; border-radius: 8px; cursor: pointer;
   border: 1px solid var(--line); background: #fff; color: var(--muted); font-family: inherit; font-size: .85rem; font-weight: 600;
 }
 .att-present.is-on { background: var(--green); border-color: var(--green); color: #fff; }
@@ -523,7 +523,7 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 /* 選択欄（開催地） */
 .field select {
   width: 100%; min-height: var(--tap); padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 8px;
-  font-size: 16px; font-family: inherit; background: #fff; color: var(--text);
+  font-size: 1rem; font-family: inherit; background: #fff; color: var(--text);
 }
 .field select:focus { outline: 2px solid #bcd0f7; border-color: var(--blue); }
 
@@ -546,7 +546,7 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 .area-panel { background: #fff; }
 /* 見出し：「地域で絞り込み」 */
 .area-panel-title {
-  display: flex; align-items: center; gap: .5rem; min-height: 46px; padding: .5rem 1rem;
+  display: flex; align-items: center; gap: .5rem; min-height: 2.875rem; padding: .5rem 1rem;
   background: #f3f4f6; color: var(--navy); font-weight: 700; cursor: pointer; list-style: none;
   border-bottom: 1px solid var(--line);
 }
@@ -560,7 +560,7 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 /* 白い行：「すべての地域」「オンライン」と都道府県 */
 .area-link {
   display: flex; justify-content: space-between; align-items: center; gap: .5rem;
-  min-height: 44px; padding: .4rem 1rem; color: var(--text); text-decoration: none; font-size: .92rem;
+  min-height: 2.75rem; padding: .4rem 1rem; color: var(--text); text-decoration: none; font-size: .92rem;
   border-bottom: 1px solid #ececea; background: #fff;
 }
 .area-link:hover { background: #f2f6fd; }
@@ -570,7 +570,7 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 
 /* 青い帯：各地方（押すと下に都道府県が開く） */
 .region-title {
-  display: flex; align-items: center; gap: .5rem; min-height: 46px; padding: .45rem 1rem;
+  display: flex; align-items: center; gap: .5rem; min-height: 2.875rem; padding: .45rem 1rem;
   background: #1e5bb8; color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; list-style: none;
   border-bottom: 1px solid rgba(255,255,255,.35);
 }
@@ -599,13 +599,13 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 
 @media (min-width: 900px) {
   /* ページの左端にメニュー、右にイベント一覧 */
-  .board-layout { grid-template-columns: 380px minmax(0, 1fr); }
+  .board-layout { grid-template-columns: 23.75rem minmax(0, 1fr); }
   .area-nav {
-    position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
+    position: sticky; top: 3.25rem; height: calc(100vh - 3.25rem); overflow-y: auto;
     border-bottom: 0; border-right: 1px solid var(--line);
   }
   /* イベント一覧はメニューのすぐ右から始め、残りの幅いっぱいに広げる（広すぎる画面では1280pxまで） */
-  .board-main-col { padding: 1.5rem 2.5rem 0; width: 100%; max-width: 1280px; margin: 0; }
+  .board-main-col { padding: 1.5rem 2.5rem 0; width: 100%; max-width: 80rem; margin: 0; }
   /* パソコンでは「地域で絞り込み」は開いたまま（押しても閉じない） */
   .area-panel-title { cursor: default; pointer-events: none; }
   .area-panel-title::after, .area-current { display: none; }
@@ -615,8 +615,17 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 .btn-reset { flex-shrink: 0; background: #fff; }
 .btn-reset.is-idle { color: #a3a3a0; border-color: #e5e5e0; }
 .area-reset {
-  display: flex; align-items: center; justify-content: center; min-height: 40px; margin: .5rem .75rem;
+  display: flex; align-items: center; justify-content: center; min-height: 2.5rem; margin: .5rem .75rem;
   border: 1px solid #f0c3bf; border-radius: 8px; background: #fdf3f2; color: var(--red);
   font-size: .85rem; font-weight: 700; text-decoration: none;
 }
 .area-reset:hover { background: #fbe7e5; }
+
+/* =========================================================
+   パソコンでは全体を約1.25倍に（文字・ボタン・入力欄・余白がすべて rem 基準なので一緒に大きくなる）
+   ========================================================= */
+@media (min-width: 900px) {
+  html { font-size: 125%; } /* 1rem = 20px */
+  .app-nav a, .app-nav .btn-outline { min-height: 3.25rem; }
+  .app-nav .btn-outline { min-height: 2.1rem; }
+}

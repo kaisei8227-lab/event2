@@ -5,13 +5,15 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 
 /**
  * 企業がイベントを作成するときの入力。
- * 日時の前後関係（予約期限 ≦ イベント日時 など）は AdminController でチェックする。
+ * 日時の形と前後関係（予約期限 ≦ イベント日時 など）は AdminController でチェックする。
  */
 public class EventForm {
 
@@ -31,14 +33,20 @@ public class EventForm {
     @Size(max = 100, message = "会場は100文字以内にしてください")
     private String location;
 
-    /** <input type="datetime-local"> は「2026-12-10T13:00」の形で送られてくる */
-    @NotNull(message = "イベント日時を入力してください")
-    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
-    private LocalDateTime startAt;
+    /**
+     * イベント日時。<input type="datetime-local"> から届いた文字（例：2026-12-10T13:00）をそのまま持つ。
+     * 日時の型ではなく文字で持つことで、エラーで画面に戻ったときも、入力したとおりの値が欄に残る。
+     * 日時として使うときは startAtValue() を呼ぶ。
+     */
+    @NotBlank(message = "イベント日時を入力してください")
+    private String startAt;
 
-    @NotNull(message = "予約期限を入力してください")
-    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
-    private LocalDateTime deadline;
+    /** 予約期限（startAt と同じく文字で持つ） */
+    @NotBlank(message = "予約期限を入力してください")
+    private String deadline;
+
+    /** datetime-local の値を作る形（秒なし） */
+    private static final DateTimeFormatter INPUT_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
     /** 編集画面を開くとき、今のイベントの内容をフォームに入れる */
     public static EventForm from(com.example.eventreserve.entity.Event e) {
@@ -47,9 +55,33 @@ public class EventForm {
         f.capacity = e.getCapacity();
         f.description = e.getDescription();
         f.location = e.getLocation();
-        f.startAt = e.getStartAt();
-        f.deadline = e.getDeadline();
+        f.startAt = e.getStartAt().format(INPUT_FORMAT);
+        f.deadline = e.getDeadline().format(INPUT_FORMAT);
         return f;
+    }
+
+    /** イベント日時を日時として取り出す。空や形がおかしいときは null */
+    public LocalDateTime startAtValue() {
+        return parse(startAt);
+    }
+
+    /** 予約期限を日時として取り出す。空や形がおかしいときは null */
+    public LocalDateTime deadlineValue() {
+        return parse(deadline);
+    }
+
+    /**
+     * 「2026-12-10T13:00」も「2026-12-10T13:00:00」も受け付ける。秒は切り捨てる。
+     */
+    private static LocalDateTime parse(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        try {
+            return LocalDateTime.parse(text.trim()).truncatedTo(ChronoUnit.MINUTES);
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     public String getTitle() { return title; }
@@ -60,8 +92,8 @@ public class EventForm {
     public void setDescription(String description) { this.description = description; }
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
-    public LocalDateTime getStartAt() { return startAt; }
-    public void setStartAt(LocalDateTime startAt) { this.startAt = startAt; }
-    public LocalDateTime getDeadline() { return deadline; }
-    public void setDeadline(LocalDateTime deadline) { this.deadline = deadline; }
+    public String getStartAt() { return startAt; }
+    public void setStartAt(String startAt) { this.startAt = startAt; }
+    public String getDeadline() { return deadline; }
+    public void setDeadline(String deadline) { this.deadline = deadline; }
 }

@@ -92,8 +92,8 @@ public class EventService {
                 form.getCapacity(),
                 blankToNull(form.getDescription()),
                 form.getLocation().trim(),
-                form.getStartAt(),
-                form.getDeadline(),
+                form.startAtValue(),
+                form.deadlineValue(),
                 company);
         return eventRepository.save(event);
     }
@@ -121,8 +121,8 @@ public class EventService {
                 form.getCapacity(),
                 blankToNull(form.getDescription()),
                 form.getLocation().trim(),
-                form.getStartAt(),
-                form.getDeadline());
+                form.startAtValue(),
+                form.deadlineValue());
         return reservationService.promoteWaiting(event);
     }
 

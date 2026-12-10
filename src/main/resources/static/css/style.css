@@ -501,3 +501,21 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
   .detail-actions .btn, .detail-actions .btn-wait, .detail-actions .btn-outline { width: auto; }
   .calendar-links .btn-outline { flex: none; }
 }
+
+/* イベント管理：受付中／締切済み */
+.admin-lists { display: grid; gap: 1rem; }
+.admin-lists h2 { display: flex; align-items: center; gap: .5rem; margin-bottom: .2rem; }
+.admin-lists .count { font-size: .8rem; font-weight: 600; color: var(--muted); background: #f0f0ec; border-radius: 999px; padding: .05rem .55rem; }
+.admin-lists .field-hint { margin: 0 0 .75rem; }
+.is-closed-list { background: #f7f7f4; }
+.is-closed-list .table td { color: var(--muted); }
+/* 表の中のボタン（編集・予約者・削除）を横に並べる */
+.table td.cell-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem; }
+.table td.cell-actions .btn-small { margin-right: 0; }
+@media (min-width: 641px) {
+  .table td.cell-actions { display: table-cell; text-align: right; }
+  .table td.cell-actions .btn-small { margin-right: .3rem; }
+}
+
+/* 掲示板：左側（イベント情報）を残りの幅いっぱいに広げて、☆をカードの右上にそろえる */
+.board-main { flex: 1; min-width: 0; }

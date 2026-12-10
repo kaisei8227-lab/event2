@@ -28,11 +28,11 @@
             <p class="board-company"><span class="host-label">主催</span><span th:text="${v.event.companyName}">〇〇株式会社</span></p>
             <h3 class="board-title"><a th:href="@{/events/{id}(id=${v.event.id})}" th:text="${v.event.title}">会社説明会</a></h3>
             <p class="board-meta">
-                開催 <span th:text="${#temporals.format(v.event.startAt, 'M月d日(E) HH:mm')}">12月10日 13:00</span>
+                開催 <span th:text="${#temporals.format(v.event.startAt, v.event.startAt.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月10日 13:00</span>
                 ・<span th:text="${v.event.location}">301 実習室</span>
             </p>
             <p class="board-meta">
-                予約期限 <span th:text="${#temporals.format(v.event.deadline, 'M月d日(E) HH:mm')}">12月9日 18:00</span>
+                予約期限 <span th:text="${#temporals.format(v.event.deadline, v.event.deadline.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月9日 18:00</span>
             </p>
 
             <div class="my-actions">
@@ -65,9 +65,9 @@
             <p class="board-company"><span class="host-label">主催</span><span th:text="${e.companyName}">〇〇株式会社</span></p>
             <h3 class="board-title"><a th:href="@{/events/{id}(id=${e.id})}" th:text="${e.title}">ポートフォリオ講座</a></h3>
             <p class="board-meta">
-                開催 <span th:text="${#temporals.format(e.startAt, 'M月d日(E) HH:mm')}">12月12日 15:00</span>
+                開催 <span th:text="${#temporals.format(e.startAt, e.startAt.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月12日 15:00</span>
                 ・予約期限 <span th:classappend="${e.deadlineSoon} ? 'text-soon'"
-                               th:text="${#temporals.format(e.deadline, 'M月d日(E) HH:mm')}">12月11日 18:00</span>
+                               th:text="${#temporals.format(e.deadline, e.deadline.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月11日 18:00</span>
             </p>
             <div class="my-actions">
                 <a th:unless="${e.closed}" th:href="@{/events/{id}(id=${e.id})}" class="btn-small">詳細・予約</a>

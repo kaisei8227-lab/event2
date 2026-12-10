@@ -6,6 +6,7 @@ import com.example.eventreserve.entity.Reservation;
 import com.example.eventreserve.form.EventForm;
 import com.example.eventreserve.service.BusinessException;
 import com.example.eventreserve.service.EventService;
+import com.example.eventreserve.service.EventView;
 import jakarta.validation.Valid;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -44,7 +45,7 @@ public class AdminController {
     @GetMapping("/events")
     public String events(@SessionAttribute(LoginUser.SESSION_KEY) LoginUser user,
                          @ModelAttribute EventForm eventForm, Model model) {
-        model.addAttribute("events", eventService.listForCompany(user.getId()));
+        addEventLists(user, model);
         return "admin/events";
     }
 
@@ -55,12 +56,19 @@ public class AdminController {
                           Model model, RedirectAttributes redirect) {
         checkDates(eventForm, result);
         if (result.hasErrors()) {
-            model.addAttribute("events", eventService.listForCompany(user.getId()));
+            addEventLists(user, model);
             return "admin/events";
         }
         eventService.publish(eventForm, user.getId());
         redirect.addFlashAttribute("message", "イベントを掲示板に追加しました");
         return "redirect:/admin/events";
+    }
+
+    /** 自社イベントを「受付中」と「締切済み」に分けて画面に渡す */
+    private void addEventLists(LoginUser user, Model model) {
+        List<EventView> all = eventService.listForCompany(user.getId());
+        model.addAttribute("openEvents", all.stream().filter(v -> !v.getEvent().isClosed()).toList());
+        model.addAttribute("closedEvents", all.stream().filter(v -> v.getEvent().isClosed()).toList());
     }
 
     // ---------- 編集 ----------
@@ -113,17 +121,27 @@ public class AdminController {
         }
     }
 
-    /** 日時の前後関係のチェック（作成・編集で共通） */
+    /** 日時の形と前後関係のチェック（作成・編集で共通） */
     private void checkDates(EventForm form, BindingResult result) {
         LocalDateTime now = LocalDateTime.now();
-        if (form.getStartAt() != null && form.getStartAt().isBefore(now)) {
+        LocalDateTime startAt = form.startAtValue();
+        LocalDateTime deadline = form.deadlineValue();
+
+        // 何か入っているのに日時として読めないとき（空のときは @NotBlank がエラーにする）
+        if (startAt == null && form.getStartAt() != null && !form.getStartAt().isBlank()) {
+            result.rejectValue("startAt", "format", "イベント日時の形が正しくありません");
+        }
+        if (deadline == null && form.getDeadline() != null && !form.getDeadline().isBlank()) {
+            result.rejectValue("deadline", "format", "予約期限の形が正しくありません");
+        }
+
+        if (startAt != null && startAt.isBefore(now)) {
             result.rejectValue("startAt", "past", "イベント日時は今より後にしてください");
         }
-        if (form.getDeadline() != null && form.getDeadline().isBefore(now)) {
+        if (deadline != null && deadline.isBefore(now)) {
             result.rejectValue("deadline", "past", "予約期限は今より後にしてください");
         }
-        if (form.getStartAt() != null && form.getDeadline() != null
-                && form.getDeadline().isAfter(form.getStartAt())) {
+        if (startAt != null && deadline != null && deadline.isAfter(startAt)) {
             result.rejectValue("deadline", "afterStart", "予約期限はイベント日時より前にしてください");
         }
     }

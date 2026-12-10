@@ -1,0 +1,15 @@
+# ビルド結果
+target/
+
+# ローカルのDBファイル（会員情報が入るのでGitHubに上げない）
+data/
+
+# Eclipse（.project / .classpath / .settings はzipに同梱。GitHubに上がっても害はない）
+bin/
+
+# その他
+*.log
+.DS_Store
+.idea/
+*.iml
+.vscode/

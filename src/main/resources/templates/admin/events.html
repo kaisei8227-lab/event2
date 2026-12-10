@@ -20,29 +20,31 @@
         </form>
 
         <!-- 作成済みイベント -->
-        <section class="card">
-            <h2>掲示中のイベント</h2>
-            <p th:if="${#lists.isEmpty(events)}" class="empty">まだイベントがありません。</p>
-            <table th:unless="${#lists.isEmpty(events)}" class="table">
+        <div class="admin-lists">
+            <!-- 受付中（学生の掲示板に出ているもの）-->
+            <section class="card">
+                <h2>受付中のイベント <span class="count" th:text="${#lists.size(openEvents)} + '件'">2件</span></h2>
+                <p class="field-hint">学生のイベント一覧に表示されています</p>
+                <p th:if="${#lists.isEmpty(openEvents)}" class="empty">受付中のイベントはありません。</p>
+                <th:block th:unless="${#lists.isEmpty(openEvents)}">
+            <table class="table">
                 <thead>
                 <tr><th>イベント</th><th>会場</th><th>日時</th><th>予約期限</th><th>予約</th><th>待ち</th><th></th></tr>
                 </thead>
                 <tbody>
-                <tr th:each="v : ${events}">
+                <tr th:each="v : ${openEvents}">
                     <td class="cell-title">
                         <a th:href="@{/admin/events/{id}/reservations(id=${v.event.id})}"
                            th:text="${v.event.title}">会社説明会</a>
                     </td>
                     <td data-label="会場" th:text="${v.event.location}">301 実習室</td>
                     <td data-label="日時" th:text="${#temporals.format(v.event.startAt, 'M/d HH:mm')}">12/10 13:00</td>
-                    <td data-label="予約期限">
-                        <span th:text="${#temporals.format(v.event.deadline, 'M/d HH:mm')}">12/9 18:00</span>
-                        <span th:if="${v.event.closed}" class="tag">締切</span>
-                    </td>
+                    <td data-label="予約期限" th:text="${#temporals.format(v.event.deadline, 'M/d HH:mm')}">12/9 18:00</td>
                     <td data-label="予約" th:text="${v.reservedCount} + ' / ' + ${v.event.capacity} + '人'">3 / 30</td>
                     <td data-label="キャンセル待ち" th:text="${v.waitingCount} + '人'">0人</td>
                     <td class="cell-actions">
                         <a th:href="@{/admin/events/{id}/edit(id=${v.event.id})}" class="btn-small">編集</a>
+                        <a th:href="@{/admin/events/{id}/reservations(id=${v.event.id})}" class="btn-small">予約者</a>
                         <form th:action="@{/admin/events/{id}/delete(id=${v.event.id})}" method="post"
                               class="inline js-confirm" data-message="このイベントと予約をすべて削除します。よろしいですか？">
                             <button type="submit" class="btn-danger">削除</button>
@@ -51,8 +53,40 @@
                 </tr>
                 </tbody>
             </table>
-            <p class="field-hint">イベント名を押すと予約者の一覧（CSVダウンロード）が見られます</p>
-        </section>
+                </th:block>
+            </section>
+
+            <!-- 締切済み（予約期限を過ぎて、学生の掲示板からは消えたもの）-->
+            <section class="card is-closed-list" th:unless="${#lists.isEmpty(closedEvents)}">
+                <h2>締切済みのイベント <span class="count" th:text="${#lists.size(closedEvents)} + '件'">1件</span></h2>
+                <p class="field-hint">予約期限を過ぎたため、学生のイベント一覧には表示されていません。予約者の確認・出欠チェック・CSVはここから開けます</p>
+            <table class="table">
+                <thead>
+                <tr><th>イベント</th><th>会場</th><th>日時</th><th>予約期限</th><th>予約</th><th>待ち</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${closedEvents}">
+                    <td class="cell-title">
+                        <a th:href="@{/admin/events/{id}/reservations(id=${v.event.id})}"
+                           th:text="${v.event.title}">会社説明会</a>
+                    </td>
+                    <td data-label="会場" th:text="${v.event.location}">301 実習室</td>
+                    <td data-label="日時" th:text="${#temporals.format(v.event.startAt, 'M/d HH:mm')}">12/10 13:00</td>
+                    <td data-label="予約期限" th:text="${#temporals.format(v.event.deadline, 'M/d HH:mm')}">12/9 18:00</td>
+                    <td data-label="予約" th:text="${v.reservedCount} + ' / ' + ${v.event.capacity} + '人'">3 / 30</td>
+                    <td data-label="キャンセル待ち" th:text="${v.waitingCount} + '人'">0人</td>
+                    <td class="cell-actions">
+                        <a th:href="@{/admin/events/{id}/reservations(id=${v.event.id})}" class="btn-small">予約者</a>
+                        <form th:action="@{/admin/events/{id}/delete(id=${v.event.id})}" method="post"
+                              class="inline js-confirm" data-message="このイベントと予約をすべて削除します。よろしいですか？">
+                            <button type="submit" class="btn-danger">削除</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            </section>
+        </div>
     </div>
 </main>
 

@@ -629,3 +629,8 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
   .app-nav a, .app-nav .btn-outline { min-height: 3.25rem; }
   .app-nav .btn-outline { min-height: 2.1rem; }
 }
+
+/* ログイン・新規会員登録の画面だけ、パソコンではさらに1回り大きく（ほかの画面は125%のまま） */
+@media (min-width: 900px) {
+  html.auth-page { font-size: 145%; } /* 1rem = 約23px */
+}

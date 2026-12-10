@@ -61,8 +61,9 @@ public class AdminController {
             return "admin/events";
         }
         eventService.publish(eventForm, user.getId());
-        redirect.addFlashAttribute("message", "イベントを掲示板に追加しました");
-        return "redirect:/admin/events";
+        redirect.addFlashAttribute("message", "イベントを掲示板に追加しました。学生にはこの一覧のように表示されます");
+        // 作成したら、学生が見るのと同じイベント一覧に移動する
+        return "redirect:/events";
     }
 
     /** 自社イベントを「受付中」と「締切済み」に分けて画面に渡す */

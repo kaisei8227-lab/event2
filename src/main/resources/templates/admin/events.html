@@ -4,7 +4,7 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
-<main class="container">
+<main class="container container-admin">
     <h1 th:text="${loginUser.displayName} + ' のイベント管理'">イベント管理</h1>
     <div th:replace="~{fragments :: flash}"></div>
 

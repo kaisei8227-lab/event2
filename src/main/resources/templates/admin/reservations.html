@@ -4,7 +4,7 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
-<main class="container">
+<main class="container container-admin">
     <p><a th:href="@{/admin/events}">← イベント管理に戻る</a></p>
     <h1 th:text="${event.title} + ' の予約者'">予約者</h1>
     <p class="board-meta"

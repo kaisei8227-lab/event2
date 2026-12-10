@@ -571,15 +571,16 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 /* 青い帯：各地方（押すと下に都道府県が開く） */
 .region-title {
   display: flex; align-items: center; gap: .5rem; min-height: 2.875rem; padding: .45rem 1rem;
-  background: #1e5bb8; color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; list-style: none;
+  background: #1a4fae; color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; list-style: none;
   border-bottom: 1px solid rgba(255,255,255,.35);
 }
-.region-title:hover { background: #2a68c7; }
+.region-title:hover { background: #2160c8; }
 .region-title::after { content: "▼"; margin-left: .25rem; font-size: .7rem; transition: transform .15s; }
 .region:not([open]) > .region-title::after { transform: rotate(-90deg); }
 .region-title > span:first-child { flex: 1; }
-.region-title.is-empty { background: #6f8fc4; }
-.region[open] > .region-title { background: #17488f; }
+/* イベントのない地方も同じ青のまま（件数の「0」だけ薄くする） */
+.region-title.is-empty .area-count { opacity: .6; }
+.region[open] > .region-title { background: #123a85; }
 
 .pref-list .area-link { padding-left: 1.6rem; font-size: .9rem; }
 .pref-list .area-link::before { content: "›"; color: #9aa6b8; margin-right: .5rem; }

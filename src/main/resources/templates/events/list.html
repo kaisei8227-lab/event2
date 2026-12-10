@@ -21,6 +21,7 @@
                 <span class="area-current" th:text="${search.areaLabel}">すべての地域</span>
             </summary>
 
+            <a th:if="${search.filtered}" th:href="@{/events}" class="area-reset">× 絞り込みをリセット</a>
             <ul class="area-list">
                 <li>
                     <a th:href="${search.areaLink(null, null)}" class="area-link area-all"
@@ -76,6 +77,10 @@
             <label for="q" class="visually-hidden">キーワード</label>
             <input type="search" th:field="*{q}" placeholder="キーワードで検索" enterkeyhint="search">
             <button type="submit" class="btn">検索</button>
+            <!-- キーワード・開催日・空きあり・地域をすべて外して、最初の状態に戻す -->
+            <a th:href="@{/events}" class="btn-outline btn-reset"
+               th:classappend="${!search.filtered} ? 'is-idle'"
+               title="絞り込みをすべて外す">リセット</a>
         </div>
         <div class="search-options">
             <div class="search-date">
@@ -93,7 +98,6 @@
 
     <p class="result-count">
         <span><strong th:text="${search.areaLabel}">すべての地域</strong>・<span th:text="${#lists.size(events)} + '件のイベント'">3件のイベント</span></span>
-        <a th:if="${search.filtered}" th:href="@{/events}" class="clear-link">条件をクリア</a>
     </p>
 
     <p th:if="${#lists.isEmpty(events) and !search.filtered}" class="empty">現在、受付中のイベントはありません。</p>

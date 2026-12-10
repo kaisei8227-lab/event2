@@ -610,3 +610,13 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
   .area-panel-title { cursor: default; pointer-events: none; }
   .area-panel-title::after, .area-current { display: none; }
 }
+
+/* 絞り込みリセット */
+.btn-reset { flex-shrink: 0; background: #fff; }
+.btn-reset.is-idle { color: #a3a3a0; border-color: #e5e5e0; }
+.area-reset {
+  display: flex; align-items: center; justify-content: center; min-height: 40px; margin: .5rem .75rem;
+  border: 1px solid #f0c3bf; border-radius: 8px; background: #fdf3f2; color: var(--red);
+  font-size: .85rem; font-weight: 700; text-decoration: none;
+}
+.area-reset:hover { background: #fbe7e5; }

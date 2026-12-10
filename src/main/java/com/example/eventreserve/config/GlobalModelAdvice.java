@@ -23,6 +23,18 @@ public class GlobalModelAdvice {
         return (query == null) ? path : path + "?" + query;
     }
 
+    /**
+     * CSS・JavaScript の読み込みURLに付ける番号（例：style.css?v=1765331234567）。
+     * アプリが起動した時刻なので、デプロイするたびに変わる。
+     * URLが変わるとブラウザは古いファイルを使わずに読み直すので、Ctrl+F5 をしなくても新しいデザインになる。
+     */
+    private static final String ASSET_VERSION = String.valueOf(System.currentTimeMillis());
+
+    @ModelAttribute("assetVersion")
+    public String assetVersion() {
+        return ASSET_VERSION;
+    }
+
     /** 地方と都道府県の一覧（イベント一覧の絞り込み・イベント作成の選択欄で使う） */
     @ModelAttribute("regions")
     public java.util.List<RegionView> regions() {

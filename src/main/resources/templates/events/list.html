@@ -4,12 +4,74 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
-<main class="container">
+<main class="container container-wide">
     <h1>イベント一覧</h1>
     <div th:replace="~{fragments :: flash}"></div>
 
+    <div class="board-layout">
+
+    <!-- 左：地方別の絞り込み。地方を押すと都道府県が下に開く -->
+    <aside class="area-nav">
+        <details class="area-panel" id="area-panel" th:open="${search.hasArea()}">
+            <summary class="area-panel-title">
+                <span>地域で絞り込む</span>
+                <span class="area-current" th:text="${search.areaLabel}">すべての地域</span>
+            </summary>
+
+            <ul class="area-list">
+                <li>
+                    <a th:href="${search.areaLink(null, null)}" class="area-link area-all"
+                       th:classappend="${!search.hasArea()} ? 'is-active'">
+                        <span>すべての地域</span>
+                        <span class="area-count" th:text="${areaCounts.get('すべて') ?: 0}">3</span>
+                    </a>
+                </li>
+
+                <li th:each="r : ${regions}">
+                    <details class="region"
+                             th:open="${search.region == r.name or (search.pref != null and r.prefectures.contains(search.pref))}">
+                        <summary class="region-title"
+                                 th:classappend="${(areaCounts.get(r.name) ?: 0) == 0} ? 'is-empty'">
+                            <span th:text="${r.label}">中国地方</span>
+                            <span class="area-count" th:text="${areaCounts.get(r.name) ?: 0}">1</span>
+                        </summary>
+                        <ul class="pref-list">
+                            <li th:if="${#lists.size(r.prefectures) > 1}">
+                                <a th:href="${search.areaLink(r.name, null)}" class="area-link pref-all"
+                                   th:classappend="${search.region == r.name and (search.pref == null or search.pref == '')} ? 'is-active'"
+                                   th:text="${r.label} + 'すべて'">中国地方すべて</a>
+                            </li>
+                            <li th:each="p : ${r.prefectures}">
+                                <a th:href="${search.areaLink(null, p)}" class="area-link"
+                                   th:classappend="${(search.pref == p ? 'is-active ' : '') + ((areaCounts.get(p) ?: 0) == 0 ? 'is-empty' : '')}">
+                                    <span th:text="${p}">広島県</span>
+                                    <span class="area-count" th:if="${(areaCounts.get(p) ?: 0) > 0}"
+                                          th:text="${areaCounts.get(p)}">1</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <a th:href="${search.areaLink(null, 'オンライン')}" class="area-link area-online"
+                       th:classappend="${(search.pref == 'オンライン' ? 'is-active ' : '') + ((areaCounts.get('オンライン') ?: 0) == 0 ? 'is-empty' : '')}">
+                        <span>オンライン</span>
+                        <span class="area-count" th:text="${areaCounts.get('オンライン') ?: 0}">0</span>
+                    </a>
+                </li>
+            </ul>
+        </details>
+    </aside>
+
+    <!-- 右：イベント一覧 -->
+    <div class="board-main-col">
+
     <!-- 検索・絞り込み（GETで送るので、検索結果のURLをそのまま共有・ブックマークできる）-->
     <form th:action="@{/events}" th:object="${search}" method="get" class="card search-form" role="search">
+        <!-- 地域で絞り込んでいるときは、キーワード検索しても地域を保つ -->
+        <input type="hidden" name="region" th:if="${search.region != null and search.region != ''}" th:value="${search.region}">
+        <input type="hidden" name="pref" th:if="${search.pref != null and search.pref != ''}" th:value="${search.pref}">
         <div class="search-keyword">
             <label for="q" class="visually-hidden">キーワード</label>
             <input type="search" th:field="*{q}" placeholder="キーワードで検索" enterkeyhint="search">
@@ -30,7 +92,7 @@
     </form>
 
     <p class="result-count">
-        <span th:text="${#lists.size(events)} + '件のイベント'">3件のイベント</span>
+        <span><strong th:text="${search.areaLabel}">すべての地域</strong>・<span th:text="${#lists.size(events)} + '件のイベント'">3件のイベント</span></span>
         <a th:if="${search.filtered}" th:href="@{/events}" class="clear-link">条件をクリア</a>
     </p>
 
@@ -59,7 +121,7 @@
                 </h2>
                 <p class="board-meta">
                     開催 <span th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日(E) HH:mm')}">12月10日 13:00</span>
-                    ・<span th:text="${v.event.location}">301 実習室</span>
+                    ・<span th:text="${v.event.placeLabel}">広島県・301 実習室</span>
                     ・定員 <span th:text="${v.event.capacity}">30</span>名
                 </p>
                 <!-- 一覧では説明を2行まで。全文は詳細ページで -->
@@ -90,6 +152,10 @@
             </div>
         </li>
     </ul>
+    </div><!-- /board-main-col -->
+    </div><!-- /board-layout -->
 </main>
+
+<script th:src="@{/js/area.js}"></script>
 </body>
 </html>

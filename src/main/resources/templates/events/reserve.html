@@ -20,7 +20,7 @@
         <p class="board-desc" th:if="${view.event.description}" th:text="${view.event.description}">説明</p>
         <p class="board-meta">
             <span th:text="${#temporals.format(view.event.startAt, 'yyyy年M月d日(E) HH:mm')}">日時</span>
-            ・<span th:text="${view.event.location}">会場</span>
+            ・<span th:text="${view.event.placeLabel}">会場</span>
             ・<span th:text="${view.full} ? '満席' : '残り ' + ${view.remaining} + '席'">残り</span>
             ・予約期限 <span th:text="${#temporals.format(view.event.deadline, 'yyyy年M月d日(E) HH:mm')}">期限</span>
         </p>

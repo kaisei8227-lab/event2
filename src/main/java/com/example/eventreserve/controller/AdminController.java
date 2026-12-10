@@ -7,6 +7,7 @@ import com.example.eventreserve.form.EventForm;
 import com.example.eventreserve.service.BusinessException;
 import com.example.eventreserve.service.EventService;
 import com.example.eventreserve.service.EventView;
+import com.example.eventreserve.service.Regions;
 import jakarta.validation.Valid;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -121,8 +122,13 @@ public class AdminController {
         }
     }
 
-    /** 日時の形と前後関係のチェック（作成・編集で共通） */
+    /** 日時の形と前後関係、開催地のチェック（作成・編集で共通） */
     private void checkDates(EventForm form, BindingResult result) {
+        if (form.getPrefecture() != null && !form.getPrefecture().isBlank()
+                && !Regions.isValid(form.getPrefecture())) {
+            result.rejectValue("prefecture", "invalid", "開催地は一覧から選んでください");
+        }
+
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime startAt = form.startAtValue();
         LocalDateTime deadline = form.deadlineValue();

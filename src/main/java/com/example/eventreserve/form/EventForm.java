@@ -33,6 +33,10 @@ public class EventForm {
     @Size(max = 100, message = "会場は100文字以内にしてください")
     private String location;
 
+    /** 開催地の都道府県（または「オンライン」）。選べる値かどうかは AdminController でチェック */
+    @NotBlank(message = "開催地（都道府県）を選んでください")
+    private String prefecture;
+
     /**
      * イベント日時。<input type="datetime-local"> から届いた文字（例：2026-12-10T13:00）をそのまま持つ。
      * 日時の型ではなく文字で持つことで、エラーで画面に戻ったときも、入力したとおりの値が欄に残る。
@@ -55,6 +59,7 @@ public class EventForm {
         f.capacity = e.getCapacity();
         f.description = e.getDescription();
         f.location = e.getLocation();
+        f.prefecture = e.getPrefecture();
         f.startAt = e.getStartAt().format(INPUT_FORMAT);
         f.deadline = e.getDeadline().format(INPUT_FORMAT);
         return f;
@@ -83,6 +88,9 @@ public class EventForm {
             return null;
         }
     }
+
+    public String getPrefecture() { return prefecture; }
+    public void setPrefecture(String prefecture) { this.prefecture = prefecture; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }

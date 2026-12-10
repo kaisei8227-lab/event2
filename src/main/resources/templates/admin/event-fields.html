@@ -30,6 +30,21 @@
             </div>
 
             <div class="field">
+                <label for="prefecture">開催地（都道府県） <span class="req">必須</span></label>
+                <select th:field="*{prefecture}" required>
+                    <option value="">選んでください</option>
+                    <optgroup th:each="r : ${regions}" th:label="${r.label}">
+                        <option th:each="p : ${r.prefectures}" th:value="${p}" th:text="${p}">広島県</option>
+                    </optgroup>
+                    <optgroup label="その他">
+                        <option value="オンライン">オンライン</option>
+                    </optgroup>
+                </select>
+                <p class="field-hint">イベント一覧の「地方別」の絞り込みに使われます</p>
+                <p class="field-error" th:if="${#fields.hasErrors('prefecture')}" th:errors="*{prefecture}"></p>
+            </div>
+
+            <div class="field">
                 <label for="location">会場 <span class="req">必須</span></label>
                 <input type="text" th:field="*{location}" maxlength="100" placeholder="301 実習室 / オンライン" required>
                 <p class="field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></p>

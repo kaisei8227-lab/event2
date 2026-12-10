@@ -39,7 +39,7 @@
             <dt>開催日時</dt>
             <dd th:text="${#temporals.format(view.event.startAt, 'yyyy年M月d日(E) HH:mm')}">2026年12月10日(木) 13:00</dd>
             <dt>会場</dt>
-            <dd th:text="${view.event.location}">301 実習室</dd>
+            <dd th:text="${view.event.placeLabel}">301 実習室</dd>
             <dt>参加人数</dt>
             <dd>
                 <span th:text="${view.reservedCount} + ' / ' + ${view.event.capacity} + '人'">12 / 30人</span>

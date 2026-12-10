@@ -49,6 +49,7 @@ public class EventController {
     public String list(@SessionAttribute(LoginUser.SESSION_KEY) LoginUser user,
                        @ModelAttribute("search") EventSearch search, Model model) {
         model.addAttribute("events", eventService.listForMember(user.getId(), search));
+        model.addAttribute("areaCounts", eventService.areaCounts(user.getId(), search));
         return "events/list";
     }
 

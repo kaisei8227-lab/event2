@@ -40,10 +40,39 @@ public class EventService {
     /**
      * 掲示板（イベント一覧）用。
      * 予約期限を過ぎたイベントは表示しない（開くたびに今の時刻で絞り込む）。
-     * さらに検索条件で絞り込む。
+     * さらに検索条件（キーワード・開催日・空きあり・地域）で絞り込む。
      */
     @Transactional(readOnly = true)
     public List<EventView> listForMember(Long memberId, EventSearch search) {
+        return baseList(memberId, search).stream()
+                .filter(v -> matchesArea(v.getEvent(), search))
+                .toList();
+    }
+
+    /**
+     * 左の絞り込みに出す件数。キーワードなどほかの条件は効かせたまま、地域ごとに数える。
+     * キーは都道府県名・「オンライン」・地方名（中国 など）・「すべて」。
+     */
+    @Transactional(readOnly = true)
+    public java.util.Map<String, Long> areaCounts(Long memberId, EventSearch search) {
+        java.util.Map<String, Long> counts = new java.util.HashMap<>();
+        List<EventView> base = baseList(memberId, search);
+        counts.put("すべて", (long) base.size());
+        for (EventView v : base) {
+            String pref = v.getEvent().getPrefecture();
+            if (pref == null || pref.isBlank()) continue;
+            counts.merge(pref, 1L, Long::sum);
+            for (var r : Regions.all().entrySet()) {
+                if (r.getValue().contains(pref)) {
+                    counts.merge(r.getKey(), 1L, Long::sum);
+                }
+            }
+        }
+        return counts;
+    }
+
+    /** 地域以外の条件で絞り込んだ一覧 */
+    private List<EventView> baseList(Long memberId, EventSearch search) {
         String keyword = (search.getQ() == null) ? "" : search.getQ().trim().toLowerCase(Locale.ROOT);
         return eventRepository.findByDeadlineAfterOrderByStartAtAsc(LocalDateTime.now()).stream()
                 .filter(e -> keyword.isEmpty() || matches(e, keyword))
@@ -54,9 +83,21 @@ public class EventService {
                 .toList();
     }
 
+    /** 選んだ地域に合うか（都道府県が選ばれていればそれ、地方ならその地方の都道府県のどれか） */
+    private boolean matchesArea(Event e, EventSearch search) {
+        if (search.getPref() != null && !search.getPref().isBlank()) {
+            return search.getPref().equals(e.getPrefecture());
+        }
+        if (search.getRegion() != null && !search.getRegion().isBlank()) {
+            return Regions.prefecturesOf(search.getRegion()).contains(e.getPrefecture());
+        }
+        return true;
+    }
+
     /** キーワードがイベント名・企業名・会場・説明のどれかにふくまれるか（大文字小文字は区別しない） */
     private boolean matches(Event e, String keyword) {
         return contains(e.getTitle(), keyword)
+                || contains(e.getPrefecture(), keyword)
                 || contains(e.getCompanyName(), keyword)
                 || contains(e.getLocation(), keyword)
                 || contains(e.getDescription(), keyword);
@@ -92,6 +133,7 @@ public class EventService {
                 form.getCapacity(),
                 blankToNull(form.getDescription()),
                 form.getLocation().trim(),
+                form.getPrefecture(),
                 form.startAtValue(),
                 form.deadlineValue(),
                 company);
@@ -121,6 +163,7 @@ public class EventService {
                 form.getCapacity(),
                 blankToNull(form.getDescription()),
                 form.getLocation().trim(),
+                form.getPrefecture(),
                 form.startAtValue(),
                 form.deadlineValue());
         return reservationService.promoteWaiting(event);

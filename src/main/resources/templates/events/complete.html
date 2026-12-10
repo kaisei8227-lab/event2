@@ -34,7 +34,7 @@
             <dt>日時</dt>
             <dd th:text="${#temporals.format(reservation.event.startAt, 'yyyy年M月d日(E) HH:mm')}">日時</dd>
             <dt>会場</dt>
-            <dd th:text="${reservation.event.location}">会場</dd>
+            <dd th:text="${reservation.event.placeLabel}">会場</dd>
             <dt>主催</dt>
             <dd th:text="${reservation.event.companyName}">企業名</dd>
             <dt>氏名</dt>

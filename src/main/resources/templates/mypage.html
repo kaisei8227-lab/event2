@@ -29,7 +29,7 @@
             <h3 class="board-title"><a th:href="@{/events/{id}(id=${v.event.id})}" th:text="${v.event.title}">会社説明会</a></h3>
             <p class="board-meta">
                 開催 <span th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日(E) HH:mm')}">12月10日 13:00</span>
-                ・<span th:text="${v.event.location}">301 実習室</span>
+                ・<span th:text="${v.event.placeLabel}">301 実習室</span>
             </p>
             <p class="board-meta">
                 予約期限 <span th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日(E) HH:mm')}">12月9日 18:00</span>

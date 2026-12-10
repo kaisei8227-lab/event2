@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const capacity = document.getElementById('capacity');
   const description = document.getElementById('description');
   const location_ = document.getElementById('location');
+  const prefecture = document.getElementById('prefecture');
   const descCount = document.getElementById('desc-count');
   const startAt = document.getElementById('startAt');
   const deadline = document.getElementById('deadline');
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const titleOk = title.value.trim() !== '';
     const locationOk = location_.value.trim() !== '';
+    const prefectureOk = prefecture.value !== '';
     const cap = Number(capacity.value);
     const capacityOk = Number.isInteger(cap) && cap >= 1 && cap <= 1000;
     const datesFilled = startAt.value !== '' && deadline.value !== '';
@@ -36,13 +38,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const orderOk = !datesFilled || deadline.value <= startAt.value;
     deadlineMsg.textContent = orderOk ? '' : '予約期限はイベント日時より前にしてください';
 
-    button.disabled = !(titleOk && capacityOk && locationOk && datesFilled && orderOk);
+    button.disabled = !(titleOk && capacityOk && locationOk && prefectureOk && datesFilled && orderOk);
   }
 
-  [title, capacity, description, location_, startAt, deadline].forEach((el) => {
+  [title, capacity, description, location_, prefecture, startAt, deadline].forEach((el) => {
     el.addEventListener('input', check);
     el.addEventListener('change', check);
   });
+  // 開催地で「オンライン」を選んだら、会場が空のときは「オンライン」と入れておく
+  prefecture.addEventListener('change', () => {
+    if (prefecture.value === 'オンライン' && location_.value.trim() === '') {
+      location_.value = 'オンライン';
+    }
+    check();
+  });
+
   check();
 
   preventDoubleSubmit(form, button, '追加中…');

@@ -41,6 +41,10 @@ public class Event {
     @Column(nullable = false, length = 100)
     private String location;
 
+    /** 開催地の都道府県（または「オンライン」）。地方別の絞り込みに使う。前の版で作ったイベントは空 */
+    @Column(length = 10)
+    private String prefecture;
+
     /** イベント日時 */
     @Column(nullable = false)
     private LocalDateTime startAt;
@@ -61,12 +65,13 @@ public class Event {
     }
 
     public Event(String title, String companyName, int capacity, String description, String location,
-                 LocalDateTime startAt, LocalDateTime deadline, Member createdBy) {
+                 String prefecture, LocalDateTime startAt, LocalDateTime deadline, Member createdBy) {
         this.title = title;
         this.companyName = companyName;
         this.capacity = capacity;
         this.description = description;
         this.location = location;
+        this.prefecture = prefecture;
         this.startAt = startAt;
         this.deadline = deadline;
         this.createdBy = createdBy;
@@ -75,11 +80,12 @@ public class Event {
 
     /** 企業がイベントの内容を編集する */
     public void update(String title, int capacity, String description, String location,
-                       LocalDateTime startAt, LocalDateTime deadline) {
+                       String prefecture, LocalDateTime startAt, LocalDateTime deadline) {
         this.title = title;
         this.capacity = capacity;
         this.description = description;
         this.location = location;
+        this.prefecture = prefecture;
         this.startAt = startAt;
         this.deadline = deadline;
     }
@@ -106,6 +112,14 @@ public class Event {
     public int getCapacity() { return capacity; }
     public String getDescription() { return description; }
     public String getLocation() { return location; }
+    public String getPrefecture() { return prefecture; }
+
+    /** 一覧に出す開催地（「広島県・〇〇ホール」「オンライン」など） */
+    public String getPlaceLabel() {
+        if (prefecture == null || prefecture.isBlank()) return location;
+        if (prefecture.equals(location)) return location;
+        return prefecture + "・" + location;
+    }
     public LocalDateTime getStartAt() { return startAt; }
     public LocalDateTime getDeadline() { return deadline; }
     public Member getCreatedBy() { return createdBy; }

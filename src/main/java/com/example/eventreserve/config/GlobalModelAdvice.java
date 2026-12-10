@@ -23,6 +23,31 @@ public class GlobalModelAdvice {
         return (query == null) ? path : path + "?" + query;
     }
 
+    /** 地方と都道府県の一覧（イベント一覧の絞り込み・イベント作成の選択欄で使う） */
+    @ModelAttribute("regions")
+    public java.util.List<RegionView> regions() {
+        return com.example.eventreserve.service.Regions.all().entrySet().stream()
+                .map(e -> new RegionView(e.getKey(), com.example.eventreserve.service.Regions.label(e.getKey()), e.getValue()))
+                .toList();
+    }
+
+    /** 画面に渡す1地方分（name=中国、label=中国地方、prefectures=鳥取県…） */
+    public static class RegionView {
+        private final String name;
+        private final String label;
+        private final java.util.List<String> prefectures;
+
+        public RegionView(String name, String label, java.util.List<String> prefectures) {
+            this.name = name;
+            this.label = label;
+            this.prefectures = prefectures;
+        }
+
+        public String getName() { return name; }
+        public String getLabel() { return label; }
+        public java.util.List<String> getPrefectures() { return prefectures; }
+    }
+
     @ModelAttribute("loginUser")
     public LoginUser loginUser(HttpServletRequest request) {
         HttpSession session = request.getSession(false);

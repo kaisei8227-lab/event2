@@ -4,17 +4,20 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
-<main class="container container-wide">
-    <h1>イベント一覧</h1>
-    <div th:replace="~{fragments :: flash}"></div>
-
+<main class="board-page">
     <div class="board-layout">
 
     <!-- 左：地方別の絞り込み。地方を押すと都道府県が下に開く -->
     <aside class="area-nav">
+        <!-- 件数（e-Stat の「237 調査のデータ」のような見出し）-->
+        <div class="area-total">
+            <span class="area-total-num" th:text="${areaCounts.get('すべて') ?: 0}">2</span>
+            <span class="area-total-label">件のイベントを掲載中</span>
+        </div>
+
         <details class="area-panel" id="area-panel" th:open="${search.hasArea()}">
             <summary class="area-panel-title">
-                <span>地域で絞り込む</span>
+                <span>地域で絞り込み</span>
                 <span class="area-current" th:text="${search.areaLabel}">すべての地域</span>
             </summary>
 
@@ -66,6 +69,8 @@
 
     <!-- 右：イベント一覧 -->
     <div class="board-main-col">
+    <h1>イベント一覧</h1>
+    <div th:replace="~{fragments :: flash}"></div>
 
     <!-- 検索・絞り込み（GETで送るので、検索結果のURLをそのまま共有・ブックマークできる）-->
     <form th:action="@{/events}" th:object="${search}" method="get" class="card search-form" role="search">

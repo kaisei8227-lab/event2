@@ -528,57 +528,83 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 .field select:focus { outline: 2px solid #bcd0f7; border-color: var(--blue); }
 
 /* =========================================================
-   イベント一覧：左に地方別の絞り込み
+   イベント一覧：左に地方別の絞り込み（e-Stat のような左端のメニュー）
    ========================================================= */
-.container-wide { max-width: 1120px; }
-.board-layout { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
-.board-main-col { min-width: 0; }
+.board-page { padding: 0 0 3rem; }
+.board-layout { display: grid; grid-template-columns: 1fr; align-items: start; }
+.board-main-col { min-width: 0; padding: 1.25rem 1rem 0; }
 
-.area-panel {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+/* 左のメニュー */
+.area-nav { background: #fff; border-bottom: 1px solid var(--line); }
+.area-total {
+  display: flex; align-items: baseline; justify-content: center; gap: .35rem;
+  padding: .9rem 1rem; border-bottom: 1px solid var(--line); background: #fff;
 }
+.area-total-num { font-size: 1.9rem; font-weight: 700; color: var(--navy); line-height: 1; }
+.area-total-label { font-size: .85rem; color: var(--muted); }
+
+.area-panel { background: #fff; }
+/* 赤い帯：「地域で絞り込み」 */
 .area-panel-title {
-  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
-  min-height: var(--tap); padding: .5rem 1rem; cursor: pointer; font-weight: 700; list-style: none;
+  display: flex; align-items: center; gap: .5rem; min-height: 46px; padding: .5rem 1rem;
+  background: #b3261e; color: #fff; font-weight: 700; cursor: pointer; list-style: none;
 }
 .area-panel-title::-webkit-details-marker, .region-title::-webkit-details-marker { display: none; }
-.area-panel-title::after { content: "▾"; color: var(--muted); font-size: .9rem; }
-.area-panel[open] > .area-panel-title::after { content: "▴"; }
-.area-current { margin-left: auto; font-size: .8rem; font-weight: 600; color: var(--blue); }
+.area-panel-title::after { content: "▼"; margin-left: auto; font-size: .75rem; transition: transform .15s; }
+.area-panel:not([open]) > .area-panel-title::after { transform: rotate(-90deg); }
+.area-current { font-size: .8rem; font-weight: 600; background: rgba(255,255,255,.2); border-radius: 999px; padding: .05rem .6rem; }
 
 .area-list, .pref-list { list-style: none; margin: 0; padding: 0; }
-.area-list { border-top: 1px solid #eee; padding: .25rem 0; }
 
-.area-link, .region-title {
+/* 白い行：「すべての地域」「オンライン」と都道府県 */
+.area-link {
   display: flex; justify-content: space-between; align-items: center; gap: .5rem;
-  min-height: 42px; padding: .35rem 1rem; color: var(--text); text-decoration: none; font-size: .92rem;
+  min-height: 44px; padding: .4rem 1rem; color: var(--text); text-decoration: none; font-size: .92rem;
+  border-bottom: 1px solid #ececea; background: #fff;
 }
-.area-link:hover, .region-title:hover { background: #f5f7fb; }
-.area-link.is-active { background: #eaf1fe; color: var(--blue); font-weight: 700; box-shadow: inset 3px 0 0 var(--blue); }
-.area-link.is-empty, .region-title.is-empty { color: #a3a3a0; }
+.area-link:hover { background: #f2f6fd; }
+.area-link.is-active { background: #e3edfd; color: #1e4fa8; font-weight: 700; box-shadow: inset 4px 0 0 #1e5bb8; }
+.area-link.is-empty { color: #a3a3a0; }
+.area-all, .area-online { font-weight: 700; }
 
-/* 地方（押すと都道府県が開く） */
-.region-title { cursor: pointer; list-style: none; font-weight: 600; }
-.region-title > span:first-child::before {
-  content: "▸"; display: inline-block; width: 1em; color: var(--muted); transition: transform .15s;
+/* 青い帯：各地方（押すと下に都道府県が開く） */
+.region-title {
+  display: flex; align-items: center; gap: .5rem; min-height: 46px; padding: .45rem 1rem;
+  background: #1e5bb8; color: #fff; font-weight: 700; font-size: .95rem; cursor: pointer; list-style: none;
+  border-bottom: 1px solid rgba(255,255,255,.35);
 }
-.region[open] > .region-title > span:first-child::before { transform: rotate(90deg); }
-.pref-list { padding-bottom: .25rem; }
-.pref-list .area-link { padding-left: 2.2rem; font-size: .88rem; min-height: 38px; }
-.pref-all { color: var(--muted); }
+.region-title:hover { background: #2a68c7; }
+.region-title::after { content: "▼"; margin-left: .25rem; font-size: .7rem; transition: transform .15s; }
+.region:not([open]) > .region-title::after { transform: rotate(-90deg); }
+.region-title > span:first-child { flex: 1; }
+.region-title.is-empty { background: #6f8fc4; }
+.region[open] > .region-title { background: #17488f; }
+
+.pref-list .area-link { padding-left: 1.6rem; font-size: .9rem; }
+.pref-list .area-link::before { content: "›"; color: #9aa6b8; margin-right: .5rem; }
+.pref-list .area-link > span:first-child { flex: 1; }
+.pref-all { color: #1e4fa8; font-weight: 600; }
 
 .area-count {
-  min-width: 1.6rem; text-align: center; font-size: .75rem; font-weight: 700;
+  min-width: 1.7rem; text-align: center; font-size: .75rem; font-weight: 700;
   background: #f0f0ec; color: var(--muted); border-radius: 999px; padding: .05rem .45rem;
 }
-.area-link.is-active .area-count { background: var(--blue); color: #fff; }
-.area-all, .area-online { font-weight: 600; }
+.region-title .area-count { background: rgba(255,255,255,.22); color: #fff; }
+.area-link.is-active .area-count { background: #1e5bb8; color: #fff; }
+
+@media (min-width: 641px) {
+  .board-main-col { padding: 1.5rem 1.5rem 0; }
+}
 
 @media (min-width: 900px) {
-  .board-layout { grid-template-columns: 230px 1fr; gap: 1.25rem; }
-  .area-nav { position: sticky; top: 68px; max-height: calc(100vh - 84px); overflow-y: auto; }
-  /* パソコンでは開閉しない（いつも開いている） */
+  /* ページの左端にメニュー、右にイベント一覧 */
+  .board-layout { grid-template-columns: 260px minmax(0, 1fr); }
+  .area-nav {
+    position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
+    border-bottom: 0; border-right: 1px solid var(--line);
+  }
+  .board-main-col { padding: 1.5rem 2rem 0; max-width: 1000px; }
+  /* パソコンでは「地域で絞り込み」は開いたまま（押しても閉じない） */
   .area-panel-title { cursor: default; pointer-events: none; }
-  .area-panel-title::after { display: none; }
-  .area-current { display: none; }
+  .area-panel-title::after, .area-current { display: none; }
 }

@@ -599,7 +599,7 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 
 @media (min-width: 900px) {
   /* ページの左端にメニュー、右にイベント一覧 */
-  .board-layout { grid-template-columns: 320px minmax(0, 1fr); }
+  .board-layout { grid-template-columns: 380px minmax(0, 1fr); }
   .area-nav {
     position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
     border-bottom: 0; border-right: 1px solid var(--line);

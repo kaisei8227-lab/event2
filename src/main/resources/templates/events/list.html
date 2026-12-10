@@ -39,11 +39,6 @@
                             <span class="area-count" th:text="${areaCounts.get(r.name) ?: 0}">1</span>
                         </summary>
                         <ul class="pref-list">
-                            <li th:if="${#lists.size(r.prefectures) > 1}">
-                                <a th:href="${search.areaLink(r.name, null)}" class="area-link pref-all"
-                                   th:classappend="${search.region == r.name and (search.pref == null or search.pref == '')} ? 'is-active'"
-                                   th:text="${r.label} + 'すべて'">中国地方すべて</a>
-                            </li>
                             <li th:each="p : ${r.prefectures}">
                                 <a th:href="${search.areaLink(null, p)}" class="area-link"
                                    th:classappend="${(search.pref == p ? 'is-active ' : '') + ((areaCounts.get(p) ?: 0) == 0 ? 'is-empty' : '')}">

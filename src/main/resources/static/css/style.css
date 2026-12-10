@@ -544,15 +544,16 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
 .area-total-label { font-size: .85rem; color: var(--muted); }
 
 .area-panel { background: #fff; }
-/* 赤い帯：「地域で絞り込み」 */
+/* 見出し：「地域で絞り込み」 */
 .area-panel-title {
   display: flex; align-items: center; gap: .5rem; min-height: 46px; padding: .5rem 1rem;
-  background: #b3261e; color: #fff; font-weight: 700; cursor: pointer; list-style: none;
+  background: #f3f4f6; color: var(--navy); font-weight: 700; cursor: pointer; list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 .area-panel-title::-webkit-details-marker, .region-title::-webkit-details-marker { display: none; }
 .area-panel-title::after { content: "▼"; margin-left: auto; font-size: .75rem; transition: transform .15s; }
 .area-panel:not([open]) > .area-panel-title::after { transform: rotate(-90deg); }
-.area-current { font-size: .8rem; font-weight: 600; background: rgba(255,255,255,.2); border-radius: 999px; padding: .05rem .6rem; }
+.area-current { font-size: .8rem; font-weight: 600; color: #1e4fa8; background: #e3edfd; border-radius: 999px; padding: .05rem .6rem; }
 
 .area-list, .pref-list { list-style: none; margin: 0; padding: 0; }
 

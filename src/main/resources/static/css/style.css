@@ -604,8 +604,8 @@ tr:target td { background: #fffbeb; } /* 出欠を押したあと、その行を
     position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
     border-bottom: 0; border-right: 1px solid var(--line);
   }
-  /* イベント一覧は、メニューの右の残りの幅の中で中央に置く */
-  .board-main-col { padding: 1.5rem 2rem 0; width: 100%; max-width: 1000px; margin: 0 auto; }
+  /* イベント一覧はメニューのすぐ右から始め、残りの幅いっぱいに広げる（広すぎる画面では1280pxまで） */
+  .board-main-col { padding: 1.5rem 2.5rem 0; width: 100%; max-width: 1280px; margin: 0; }
   /* パソコンでは「地域で絞り込み」は開いたまま（押しても閉じない） */
   .area-panel-title { cursor: default; pointer-events: none; }
   .area-panel-title::after, .area-current { display: none; }

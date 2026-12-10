@@ -58,14 +58,14 @@
                     <a th:href="@{/events/{id}(id=${v.event.id})}" th:text="${v.event.title}">就職説明会 A社</a>
                 </h2>
                 <p class="board-meta">
-                    開催 <span th:text="${#temporals.format(v.event.startAt, v.event.startAt.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月10日 13:00</span>
+                    開催 <span th:text="${#temporals.format(v.event.startAt, 'yyyy年M月d日(E) HH:mm')}">12月10日 13:00</span>
                     ・<span th:text="${v.event.location}">301 実習室</span>
                     ・定員 <span th:text="${v.event.capacity}">30</span>名
                 </p>
                 <!-- 一覧では説明を2行まで。全文は詳細ページで -->
                 <p class="board-desc is-clamped" th:if="${v.event.description}" th:text="${v.event.description}">説明</p>
                 <p class="board-deadline">
-                    予約期限 <span th:text="${#temporals.format(v.event.deadline, v.event.deadline.year == #temporals.year(#temporals.createNow()) ? 'M月d日(E) HH:mm' : 'yyyy年M月d日(E) HH:mm')}">12月9日 18:00</span>
+                    予約期限 <span th:text="${#temporals.format(v.event.deadline, 'yyyy年M月d日(E) HH:mm')}">12月9日 18:00</span>
                     <span th:if="${v.event.deadlineSoon}" class="badge badge-soon">締切間近</span>
                 </p>
                 <a th:href="@{/events/{id}(id=${v.event.id})}" class="more-link">詳しく見る →</a>
